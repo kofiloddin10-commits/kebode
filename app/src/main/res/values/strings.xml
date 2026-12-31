@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">KeyLink PC</string>
+    <string name="app_tagline">আপনার মোবাইলই এখন ল্যাপটপের ওয়্যারলেস কিবোর্ড ও টাচপ্যাড</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="sign_in_subtitle">ব্লুটুথ ও ওয়াইফাই কন্ট্রোল, লাইসেন্স ও পেমেন্ট সিঙ্ক করতে সাইন ইন করুন</string>
+    <string name="tab_connect">কানেক্ট</string>
+    <string name="tab_keyboard">কিবোর্ড</string>
+    <string name="tab_touchpad">টাচপ্যাড</string>
+    <string name="tab_license">কিনুন</string>
+    <string name="tab_admin">অ্যাডমিন</string>
+    <string name="status_connected">সংযুক্ত</string>
+    <string name="status_connecting">সংযুক্ত হচ্ছে…</string>
+    <string name="status_disconnected">সংযুক্ত নয়</string>
+    <string name="license_active">লাইসেন্স সক্রিয়</string>
+    <string name="license_locked">লাইসেন্স প্রয়োজন</string>
+    <string name="buy_now_cta">এখনই কিনুন</string>
+    <string name="sign_out">সাইন আউট</string>
+    <string name="cd_app_logo">KeyLink PC লোগো</string>
+    <string name="cd_hero_connect">ল্যাপটপ ও মোবাইলের ওয়্যারলেস সংযোগ চিত্র</string>
+    <string name="cd_copy_number">নাম্বার কপি করুন</string>
+    <string name="cd_refresh">রিফ্রেশ করুন</string>
+</resources>

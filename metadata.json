@@ -1,0 +1,6 @@
+{
+  "name": "KeyLink PC",
+  "description": "Control your laptop keyboard and touchpad over Bluetooth or Wi-Fi with bKash and Nagad licensing and an admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

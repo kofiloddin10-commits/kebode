@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "PaymentConfig": {
+      "title": "PaymentConfig",
+      "description": "Dynamic pricing, bKash/Nagad payment numbers, and admin email configuration controlled by the app owner.",
+      "type": "object",
+      "properties": {
+        "priceBdt": {
+          "type": "integer",
+          "description": "App license price in Bangladeshi Taka (BDT)."
+        },
+        "bkashNumber": {
+          "type": "string",
+          "description": "Active bKash personal or merchant number for license payments."
+        },
+        "nagadNumber": {
+          "type": "string",
+          "description": "Active Nagad personal or merchant number for license payments."
+        },
+        "adminEmail": {
+          "type": "string",
+          "description": "Verified Google email address granted admin panel access."
+        },
+        "paymentNote": {
+          "type": "string",
+          "description": "Optional payment instructions displayed to buyers."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest config update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["priceBdt", "bkashNumber", "nagadNumber", "adminEmail", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user account record and license entitlement status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Authenticated user's Google email."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "licenseActive": {
+          "type": "boolean",
+          "description": "Whether the user has an approved paid license."
+        },
+        "licenseMethod": {
+          "type": "string",
+          "description": "Payment method used to unlock the license (BKASH, NAGAD, ADMIN, or empty)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "email", "displayName", "licenseActive", "createdAt", "updatedAt"]
+    },
+    "PurchaseRequest": {
+      "title": "PurchaseRequest",
+      "description": "Manual bKash or Nagad payment submission awaiting admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the buyer submitting the payment."
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Buyer's Google email."
+        },
+        "userName": {
+          "type": "string",
+          "description": "Buyer's display name."
+        },
+        "method": {
+          "type": "string",
+          "enum": ["BKASH", "NAGAD"],
+          "description": "Mobile banking provider used for payment."
+        },
+        "senderNumber": {
+          "type": "string",
+          "description": "Sender mobile banking phone number."
+        },
+        "trxId": {
+          "type": "string",
+          "description": "bKash or Nagad transaction ID."
+        },
+        "amountBdt": {
+          "type": "integer",
+          "description": "Amount paid in BDT."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED"],
+          "description": "Admin verification state."
+        },
+        "adminNote": {
+          "type": "string",
+          "description": "Optional note left by admin when approving or rejecting."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of submission (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "userName",
+        "method",
+        "senderNumber",
+        "trxId",
+        "amountBdt",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/config/payment": {
+      "schema": { "$ref": "#/entities/PaymentConfig" },
+      "description": "Single configuration document storing price, bKash/Nagad numbers, and admin email."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and server-enforced license status isolated per user."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseRequest" },
+      "description": "bKash and Nagad license purchase submissions managed by owners and verified admins."
+    }
+  }
+}
